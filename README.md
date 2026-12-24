@@ -22,3 +22,7 @@ Split by participant before training. Compare each modality alone to fusion on t
 ## Troubleshooting
 
 Use a clean Python environment. The audio path requires librosa, soundfile and praat-parselmouth. Eye tracking requires MediaPipe and OpenCV. Check that a CPU build of PyTorch is available for your Python and operating system before installation. Inspect model paths in backend/app.py and verify that each modality has its required files. Opening the landing page alone does not establish that inference works.
+
+## Fusion checks
+
+Run `python -m unittest test_fusion_bounds` with Python 3.12. Missing modalities are skipped and available weights renormalized. Invalid probabilities or zero remaining weight yield no score. These synthetic checks cover arithmetic only. Do not interpret outputs as diagnoses.
